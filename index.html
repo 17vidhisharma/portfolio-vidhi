@@ -12,7 +12,6 @@
             background: #1a1a1a;
             color: #ffffff;
             overflow-x: hidden;
-            cursor: none;
         }
 
         .dotted-background {
@@ -30,15 +29,6 @@
                 repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255,255,255,0.08) 20px);
             background-size: 20px 20px;
         }
-
-        .custom-cursor {
-            position: fixed; width: 20px; height: 20px;
-            background: rgba(255,255,255,0.8); border-radius: 50%;
-            pointer-events: none; z-index: 9999;
-            transition: transform 0.1s ease;
-            transform: translate(-50%, -50%);
-        }
-        .cursor-hover { transform: translate(-50%,-50%) scale(1.5); background: #fff; }
 
         .scroll-indicator {
             position: fixed; top: 0; left: 0; width: 3px; height: 0%;
@@ -209,7 +199,6 @@
     <div class="dotted-background"></div>
     <div class="code-lines"></div>
     <div class="scroll-indicator"></div>
-    <div class="custom-cursor"></div>
     <div class="page-indicator">001</div>
 
     <nav>
@@ -243,9 +232,9 @@
         <div class="modal-card">
             <div class="about-content">
                 <div class="about-text">
-                    <p>I find the number that doesn't add up. Then I find out why nobody noticed. Most recently that number was $777,000, sitting inside a dataset that every standard report had already cleared as healthy. It wasn't. I built the framework that proved it.</p>
-                    <p>I have an MS in Applied Business Analytics from Boston University and a habit of not trusting a dashboard until I've checked what it's hiding. At The Youth Complex, I turned five programs' worth of scattered spreadsheets into one system leadership actually opens without dreading it. At Boston University IS&amp;T, I fixed the reporting gaps nobody had time to notice until they became someone else's problem.</p>
-                    <p>I'm good with the technical side, better with the part where I have to explain it to someone who doesn't want a lecture on window functions, just an answer and a reason to trust it. If your data has a story it's not telling you, I'll find it, and I probably won't be gentle about what I find.</p>
+                    <p>I look for the number that doesn't add up, then trace why nobody caught it. Most recently that number was $777,000, sitting inside a dataset every standard report had already cleared as healthy. It wasn't — I built the analytical framework that proved it and traced the root cause.</p>
+                    <p>I have an MS in Applied Business Analytics from Boston University and a background in turning fragmented, manual data processes into systems people actually trust. At The Youth Complex, I consolidated five programs' worth of scattered spreadsheets into one centralized reporting system. At Boston University IS&amp;T, I identified recurring reporting inconsistencies and fixed the workflows causing them, then trained staff on the new process.</p>
+                    <p>I'm comfortable with the technical work — SQL, Python, dashboarding — but the part I focus on most is translating it: giving stakeholders a clear answer and a reason to trust it, not a lecture on methodology. If your data has a story it isn't telling you yet, that's the work I want to be doing.</p>
                 </div>
                 <div>
                     <img src="profile%20picture%20headshot.jpg" alt="Vidhi Sharma" class="about-photo">
@@ -558,11 +547,11 @@
                 <div class="contact-info">
                     <div>
                         <h3>Email</h3>
-                        <a href="mailto:sharmavidhi3008@gmail.com">sharmavidhi3008@gmail.com</a>
+                        <a href="mailto:vidhisharma.analyst@gmail.com">vidhisharma.analyst@gmail.com</a>
                     </div>
                     <div>
                         <h3>Resume</h3>
-                        <a href="Vidhi%20Arun%20Sharma%20resume%20cv.pdf" download="Vidhi_Sharma_Resume.pdf">Download Resume (PDF)</a>
+                        <a href="VidhiSharma_BA&amp;DA_Analyst_Resume.pdf" download="Vidhi_Sharma_Resume.pdf">Download Resume (PDF)</a>
                     </div>
                     <div>
                         <h3>LinkedIn</h3>
@@ -579,10 +568,11 @@
                 </div>
                 <div class="contact-form">
                     <form id="contactForm">
-                        <div class="form-group"><input type="text" placeholder="Your Name" required></div>
-                        <div class="form-group"><input type="email" placeholder="Your Email" required></div>
-                        <div class="form-group"><textarea rows="4" placeholder="Your Message" required></textarea></div>
+                        <div class="form-group"><input type="text" id="cfName" placeholder="Your Name" required></div>
+                        <div class="form-group"><input type="email" id="cfEmail" placeholder="Your Email" required></div>
+                        <div class="form-group"><textarea rows="4" id="cfMessage" placeholder="Your Message" required></textarea></div>
                         <button type="submit" class="submit-btn">Send Message</button>
+                        <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:10px;">Opens your email client with this message pre-filled — nothing is sent from this page.</p>
                     </form>
                 </div>
             </div>
@@ -590,19 +580,6 @@
     </section>
 
     <script>
-        // Cursor
-        const cursor = document.querySelector('.custom-cursor');
-        document.addEventListener('mousemove', e => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-        document.querySelectorAll('a, button, .modal-card').forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
-        });
-        document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
-        document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
-
         // Smooth scroll
         document.querySelectorAll('nav a').forEach(a => {
             a.addEventListener('click', e => {
@@ -636,11 +613,16 @@
             navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href').slice(1) === current));
         });
 
-        // Form
+        // Form - no backend, so this opens the visitor's email client with the message pre-filled
+        // rather than pretending to "send" something that goes nowhere.
         document.getElementById('contactForm').addEventListener('submit', e => {
             e.preventDefault();
-            alert("Thanks for your message! I'll get back to you soon.");
-            e.target.reset();
+            const name = document.getElementById('cfName').value;
+            const email = document.getElementById('cfEmail').value;
+            const message = document.getElementById('cfMessage').value;
+            const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+            const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+            window.location.href = `mailto:vidhisharma.analyst@gmail.com?subject=${subject}&body=${body}`;
         });
     </script>
 </body>
