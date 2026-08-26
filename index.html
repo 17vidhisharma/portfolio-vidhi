@@ -136,6 +136,18 @@
         .experience-description li::before { content: '->'; position: absolute; left: 0; color: rgba(255,255,255,0.5); }
 
         .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .projects-subtitle {
+            font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.45); margin: 0 0 25px;
+        }
+        .featured-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-bottom: 60px; }
+        .featured-card { border-color: rgba(255,255,255,0.3); }
+        .featured-badge {
+            display: inline-block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+            color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.3);
+            padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+        }
+        .featured-card .project-title { font-size: 26px; }
         .project-title { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: #ffffff; letter-spacing: -1px; }
         .project-description { color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 25px; }
         .project-skills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -340,7 +352,7 @@
                 <ul>
                     <li>Help Social Welfare Society: Created educational materials and organized fundraising campaigns</li>
                     <li>Youth Empowerment Foundation: Supported fundraising campaigns using data-driven outreach strategies</li>
-                    <li>Sahas for Animals: Ongoing support through donations and hands-on volunteer work</li>
+                    <li>Sahas for Animals: Supported through donations and hands-on volunteer work</li>
                 </ul>
             </div>
         </div>
@@ -414,9 +426,12 @@
     <!-- PROJECTS -->
     <section id="projects" class="section">
         <div class="section-header"><h2 class="section-title">Projects</h2></div>
-        <div class="projects-grid">
 
-            <div class="modal-card">
+        <p class="projects-subtitle">Featured Work</p>
+        <div class="featured-grid">
+
+            <div class="modal-card featured-card">
+                <span class="featured-badge">Financial Analysis</span>
                 <h3 class="project-title">Detecting Business Logic Failures in Financial Data</h3>
                 <p class="project-description">Applied a structured analyst framework to a 700-transaction dataset to uncover $777K in hidden Enterprise segment losses — costs exceeded revenue yet profit was recorded as NULL. Audited data inconsistencies, quantified impact, and delivered an executive dashboard with a clear S→C→R business narrative and concrete recommendations to fix pricing and reporting failures.</p>
                 <div class="project-skills">
@@ -424,7 +439,8 @@
                 </div>
             </div>
 
-            <div class="modal-card">
+            <div class="modal-card featured-card">
+                <span class="featured-badge">Professional Work</span>
                 <h3 class="project-title">Youth Outcomes Demo Dashboard</h3>
                 <p class="project-description">Built during capstone internship at The Youth Complex. Cleaned and standardised scattered engagement and outcomes data, introduced automation, and designed a Looker Studio dashboard unifying KPIs for internal tracking and grant reporting. Demo uses non-sensitive data to reflect the live system's structure.</p>
                 <div class="project-skills">
@@ -432,43 +448,33 @@
                 </div>
             </div>
 
-            <div class="modal-card">
-                <h3 class="project-title">The Office NLP Project</h3>
-                <p class="project-description">Processed and analysed dialogue from Season 4 of The Office. Created TF-IDF character profiles, mapped sentiment trends across episodes, and extracted bigrams/trigrams to study recurring themes via topic modelling.</p>
+            <div class="modal-card featured-card">
+                <span class="featured-badge">SQL &amp; Python</span>
+                <h3 class="project-title">Northwind Database Analytics</h3>
+                <p class="project-description">Analyzed the Northwind database with SQL and Python to uncover insights on sales, employee performance, product profitability, and customer segmentation. Identified seasonal peaks (+21–48%) and declines (–21–31%).</p>
                 <div class="project-skills">
-                    <span class="skill-tag">NLP</span><span class="skill-tag">Python</span><span class="skill-tag">Topic Modeling</span><span class="skill-tag">Sentiment Analysis</span>
+                    <span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">Data Storytelling</span>
                 </div>
             </div>
 
-            <div class="modal-card">
-                <h3 class="project-title">Zurich Airbnb Data Analytics</h3>
-                <p class="project-description">Analysed Airbnb listings in Zurich to understand pricing behaviour, neighbourhood patterns, and host performance. Built regression and classification models with strong predictive accuracy; applied clustering to uncover market segments.</p>
-                <div class="project-skills">
-                    <span class="skill-tag">Regression</span><span class="skill-tag">Classification</span><span class="skill-tag">Clustering</span><span class="skill-tag">EDA</span>
-                </div>
-            </div>
+        </div>
 
-            <div class="modal-card">
-                <h3 class="project-title">Spotify 2023 Global Music Trends Analysis</h3>
-                <p class="project-description">Explored Spotify's 2023 dataset to identify drivers of track popularity. Performed feature analysis, clustering, and regression to study audio attributes, artist patterns, and listener trends.</p>
-                <div class="project-skills">
-                    <span class="skill-tag">Python</span><span class="skill-tag">EDA</span><span class="skill-tag">Clustering</span><span class="skill-tag">Regression</span>
-                </div>
-            </div>
-
-            <div class="modal-card">
-                <h3 class="project-title">Lobster Land Analytics</h3>
-                <p class="project-description">Case study on operations and revenue optimisation for a fictional amusement park. Delivered EDA, clustering, hypothesis testing, A/B testing, logistic regression for passholder renewal, and time series analysis.</p>
-                <div class="project-skills">
-                    <span class="skill-tag">A/B Testing</span><span class="skill-tag">Predictive Modeling</span><span class="skill-tag">Time Series</span><span class="skill-tag">Python</span>
-                </div>
-            </div>
+        <p class="projects-subtitle">More Projects</p>
+        <div class="projects-grid">
 
             <div class="modal-card">
                 <h3 class="project-title">IMD Help Desk Optimisation</h3>
                 <p class="project-description">Analysed workforce allocation using queueing theory (M/M/s models) and discrete event simulation. Recommended a combined model projecting 30% cost reduction while cutting average wait times and improving service levels.</p>
                 <div class="project-skills">
                     <span class="skill-tag">Queueing Theory</span><span class="skill-tag">Simulation</span><span class="skill-tag">Workforce Planning</span>
+                </div>
+            </div>
+
+            <div class="modal-card">
+                <h3 class="project-title">Stickley Adhesives – Operations Analysis</h3>
+                <p class="project-description">Examined core business processes to identify operational bottlenecks. Proposed and presented data-driven strategies to optimise workflows, enhance productivity, and minimise delays.</p>
+                <div class="project-skills">
+                    <span class="skill-tag">Operations</span><span class="skill-tag">Process Optimisation</span><span class="skill-tag">KPIs</span>
                 </div>
             </div>
 
@@ -489,10 +495,26 @@
             </div>
 
             <div class="modal-card">
+                <h3 class="project-title">Zurich Airbnb Data Analytics</h3>
+                <p class="project-description">Analysed Airbnb listings in Zurich to understand pricing behaviour, neighbourhood patterns, and host performance. Built regression and classification models with strong predictive accuracy; applied clustering to uncover market segments.</p>
+                <div class="project-skills">
+                    <span class="skill-tag">Regression</span><span class="skill-tag">Classification</span><span class="skill-tag">Clustering</span><span class="skill-tag">EDA</span>
+                </div>
+            </div>
+
+            <div class="modal-card">
                 <h3 class="project-title">Agile Sprint Planning – IBM Capstone</h3>
                 <p class="project-description">Simulated a full Agile sprint using GitHub Projects. Created 10 user stories, organised tasks into Icebox, Backlog, and Sprint views, and ran a mock sprint from planning to completion.</p>
                 <div class="project-skills">
                     <span class="skill-tag">Agile</span><span class="skill-tag">Scrum</span><span class="skill-tag">Kanban</span><span class="skill-tag">DevOps</span>
+                </div>
+            </div>
+
+            <div class="modal-card">
+                <h3 class="project-title">Lobster Land Analytics</h3>
+                <p class="project-description">Case study on operations and revenue optimisation for a fictional amusement park. Delivered EDA, clustering, hypothesis testing, A/B testing, logistic regression for passholder renewal, and time series analysis.</p>
+                <div class="project-skills">
+                    <span class="skill-tag">A/B Testing</span><span class="skill-tag">Predictive Modeling</span><span class="skill-tag">Time Series</span><span class="skill-tag">Python</span>
                 </div>
             </div>
 
@@ -505,14 +527,6 @@
             </div>
 
             <div class="modal-card">
-                <h3 class="project-title">Northwind Database Analytics</h3>
-                <p class="project-description">Analyzed the Northwind database with SQL and Python to uncover insights on sales, employee performance, product profitability, and customer segmentation. Identified seasonal peaks (+21–48%) and declines (–21–31%).</p>
-                <div class="project-skills">
-                    <span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">Data Storytelling</span>
-                </div>
-            </div>
-
-            <div class="modal-card">
                 <h3 class="project-title">Skincare Sales Analytics Dashboard</h3>
                 <p class="project-description">Self-driven passion project exploring beauty industry sales trends, consumer behaviour, and pricing strategies. Built a Streamlit dashboard to visualise purchasing patterns and seasonal shifts.</p>
                 <div class="project-skills">
@@ -521,10 +535,18 @@
             </div>
 
             <div class="modal-card">
-                <h3 class="project-title">Stickley Adhesives – Operations Analysis</h3>
-                <p class="project-description">Examined core business processes to identify operational bottlenecks. Proposed and presented data-driven strategies to optimise workflows, enhance productivity, and minimise delays.</p>
+                <h3 class="project-title">Spotify 2023 Global Music Trends Analysis</h3>
+                <p class="project-description">Explored Spotify's 2023 dataset to identify drivers of track popularity. Performed feature analysis, clustering, and regression to study audio attributes, artist patterns, and listener trends.</p>
                 <div class="project-skills">
-                    <span class="skill-tag">Operations</span><span class="skill-tag">Process Optimisation</span><span class="skill-tag">KPIs</span>
+                    <span class="skill-tag">Python</span><span class="skill-tag">EDA</span><span class="skill-tag">Clustering</span><span class="skill-tag">Regression</span>
+                </div>
+            </div>
+
+            <div class="modal-card">
+                <h3 class="project-title">The Office NLP Project</h3>
+                <p class="project-description">Processed and analysed dialogue from Season 4 of The Office. Created TF-IDF character profiles, mapped sentiment trends across episodes, and extracted bigrams/trigrams to study recurring themes via topic modelling.</p>
+                <div class="project-skills">
+                    <span class="skill-tag">NLP</span><span class="skill-tag">Python</span><span class="skill-tag">Topic Modeling</span><span class="skill-tag">Sentiment Analysis</span>
                 </div>
             </div>
 
