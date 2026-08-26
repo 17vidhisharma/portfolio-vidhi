@@ -161,6 +161,10 @@
         .cert-list { list-style: none; padding: 0; margin-top: 10px; }
         .cert-list li { color: rgba(255,255,255,0.8); margin-bottom: 8px; padding-left: 15px; position: relative; font-size: 14px; line-height: 1.5; }
         .cert-list li::before { content: 'o'; position: absolute; left: 0; color: rgba(255,255,255,0.5); }
+        .featured-certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .cert-card { text-align: left; }
+        .cert-card .featured-badge { margin-bottom: 14px; }
+        .cert-card .cert-name { font-size: 17px; font-weight: 600; color: #ffffff; letter-spacing: -0.5px; }
 
         .rec-card { border-left: 4px solid rgba(255,255,255,0.5); padding-left: 30px; }
         .rec-name { color: #ffffff; font-size: 20px; margin-bottom: 5px; }
@@ -361,29 +365,44 @@
     <!-- CERTIFICATIONS -->
     <section id="certifications" class="section">
         <div class="section-header"><h2 class="section-title">Certifications</h2></div>
+
+        <p class="projects-subtitle">Core Credentials</p>
+        <div class="featured-certs-grid">
+            <div class="modal-card featured-card cert-card">
+                <span class="featured-badge">Cloud</span>
+                <div class="cert-name">AWS Academy Graduate – Cloud Foundations</div>
+            </div>
+            <div class="modal-card featured-card cert-card">
+                <span class="featured-badge">Methodology</span>
+                <div class="cert-name">Intro to Agile Development and Scrum (IBM)</div>
+            </div>
+            <div class="modal-card featured-card cert-card">
+                <span class="featured-badge">AI</span>
+                <div class="cert-name">Generative AI: Introduction and Applications (IBM)</div>
+            </div>
+        </div>
+
+        <p class="projects-subtitle">Additional Coursework</p>
         <div class="modal-card">
             <div class="certifications-grid">
                 <div>
-                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Technical</h3>
+                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Technical Foundations</h3>
                     <ul class="cert-list">
-                        <li>AWS Academy Graduate – Cloud Foundations</li>
                         <li>Python Basics (University of Michigan)</li>
                         <li>CS50x Intro to Computer Science (HarvardX)</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Development &amp; AI</h3>
-                    <ul class="cert-list">
-                        <li>Generative AI: Introduction and Applications (IBM)</li>
-                        <li>Front-End Development (Meta)</li>
                         <li>HTML, CSS &amp; JavaScript for Web Developers (Johns Hopkins)</li>
                     </ul>
                 </div>
                 <div>
-                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Business &amp; Methodology</h3>
+                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Business &amp; Data Practice</h3>
                     <ul class="cert-list">
-                        <li>Intro to Agile Development and Scrum (IBM)</li>
                         <li>Data Privacy Fundamentals (Northeastern University)</li>
+                        <li>Front-End Development (Meta)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color:#fff;font-size:16px;margin-bottom:10px;">Other Coursework</h3>
+                    <ul class="cert-list">
                         <li>Introduction to Psychology (Yale)</li>
                     </ul>
                 </div>
