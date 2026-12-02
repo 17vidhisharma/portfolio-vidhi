@@ -216,6 +216,9 @@
         .experience-description ul { list-style: none; padding-left: 0; }
         .experience-description li { position: relative; padding-left: 20px; margin-bottom: 12px; }
         .experience-description li::before { content: '->'; position: absolute; left: 0; color: rgba(255,255,255,0.5); }
+        .exp-story { font-size: 17px; line-height: 1.75; color: rgba(255,255,255,0.85); max-width: 820px; }
+        .highlights { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .hl { font-size: 13px; padding: 7px 14px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
 
         /* Recommendations */
         .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
@@ -321,7 +324,7 @@
             Sharma
         </h1>
         <p class="hero-description">
-            I find the numbers that don't add up. Most recently: <strong>$777K in losses</strong> hiding in a dataset every standard report had cleared as healthy.
+            I find the numbers that don't add up. Most recently: <strong>$777K in hidden losses</strong> from two products quietly sold below cost.
         </p>
         <div class="hero-cta">
             <a href="#work" class="btn solid">Try to find it yourself</a>
@@ -349,22 +352,22 @@
                 <div>
                     <div class="case-num">CASE 01</div>
                     <span class="featured-badge">Financial analysis</span>
-                    <h3 class="project-title">The $777K the reports missed</h3>
-                    <p class="project-description">A 700-transaction dataset looked profitable. It wasn't. In the Enterprise segment, costs exceeded revenue, but profit was stored as NULL, so every standard report quietly skipped those rows.</p>
-                    <p class="project-description">I audited the inconsistencies, quantified the impact at $777K, and delivered an executive dashboard with a clear situation, complication, resolution story and concrete fixes for pricing and reporting.</p>
+                    <h3 class="project-title">The $777K hiding below cost</h3>
+                    <p class="project-description">A public Kaggle dataset of 700 transactions. I wrote a structured AI analysis framework, a set of instructions telling an LLM exactly what to test and flag, then verified every result myself.</p>
+                    <p class="project-description">The finding: two products were being sold below cost. True margin of -3.1%, and $777K in hidden losses.</p>
                     <div class="project-skills">
-                        <span class="skill-tag">Power BI</span><span class="skill-tag">Excel</span><span class="skill-tag">Data Auditing</span>
+                        <span class="skill-tag">LLM Analysis Framework</span><span class="skill-tag">Data Auditing</span><span class="skill-tag">Margin Analysis</span>
                     </div>
                 </div>
                 <div class="panel" id="puzzle">
                     <div class="mini-stats">
-                        <div class="mini"><div class="mini-label">Report says</div><div class="mini-val good">+$41,200</div></div>
+                        <div class="mini"><div class="mini-label">Total profit</div><div class="mini-val good">+$47,600</div></div>
                         <div class="mini"><div class="mini-label">Hidden loss</div><div class="mini-val" id="pzLoss">$0</div></div>
-                        <div class="mini"><div class="mini-label">Clues left</div><div class="mini-val" id="pzLeft">3</div></div>
+                        <div class="mini"><div class="mini-label">Left to find</div><div class="mini-val" id="pzLeft">2</div></div>
                     </div>
-                    <p class="puzzle-prompt">The dashboard says all is well. Click the rows you think are hiding something.</p>
+                    <p class="puzzle-prompt">Overall profit looks healthy. Two products are sold below cost. Click them.</p>
                     <table class="ptable">
-                        <thead><tr><th>Segment</th><th>Revenue</th><th>Cost</th><th>Profit</th></tr></thead>
+                        <thead><tr><th>Product</th><th>Units</th><th>Price</th><th>Unit cost</th></tr></thead>
                         <tbody id="pzBody"></tbody>
                     </table>
                     <div class="puzzle-msg" id="pzMsg" aria-live="polite"></div>
@@ -372,7 +375,7 @@
                         <button class="btn small" id="pzHint" type="button">Give me a hint</button>
                         <button class="btn small" id="pzReset" type="button">Reset</button>
                     </div>
-                    <p class="note">Sample rows for illustration. The real analysis covered 700 transactions.</p>
+                    <p class="note">Sample rows for illustration. The real audit covered 700 transactions.</p>
                 </div>
             </div>
         </div>
@@ -475,7 +478,7 @@
         <div class="modal-card">
             <div class="about-content">
                 <div class="about-text">
-                    <p>I look for the number that doesn't add up, then trace why nobody caught it. Most recently that number was $777,000, sitting inside a dataset every standard report had already cleared as healthy. It wasn't. I built the analytical framework that proved it and traced the root cause.</p>
+                    <p>I look for the number that doesn't add up, then trace why nobody caught it. Most recently that number was $777,000: two products sold below cost, buried in 700 transactions. I wrote the analysis framework that flagged them and verified every result myself.</p>
                     <p>I have an MS in Applied Business Analytics from Boston University and a background in turning fragmented, manual data processes into systems people actually trust. At The Youth Complex, I replaced 15+ scattered spreadsheets and intake forms with one reporting system. At Boston University IS&amp;T, I redesigned an inventory tracking workflow that eliminated count errors, then trained colleagues on it.</p>
                     <p>I'm comfortable with the technical work (SQL, Python, dashboarding), but the part I focus on most is translating it: giving stakeholders a clear answer and a reason to trust it, not a lecture on methodology. If your data has a story it isn't telling you yet, that's the work I want to be doing.</p>
                 </div>
@@ -506,69 +509,50 @@
         <div class="modal-card">
             <div class="experience-header">
                 <div>
-                    <div class="experience-company">The Youth Complex</div>
-                    <div class="experience-title">Project Coordinator · Full-time</div>
+                    <div class="experience-company">The Youth Complex, New Hampshire</div>
+                    <div class="experience-title">Project Coordinator</div>
                 </div>
-                <div class="experience-date">May 2026 – Present &nbsp;|&nbsp; Manchester, NH (Hybrid)</div>
+                <div class="experience-date">May 2026 – Present</div>
             </div>
-            <div class="experience-description">
-                <ul>
-                    <li>Delivered 3-4 monthly reports ahead of deadline (all but 2 early or on time) by tracking ~20 open tasks across 5+ programs in Excel with owners and due dates, and briefing the Executive Director weekly.</li>
-                    <li>Reduced program data corrections to 1-2 per cycle by writing submission procedures that spell out exactly what each program sends and how.</li>
-                    <li>Caught 5+ errors per report before anything reached senior staff by checking every figure against source records in Excel and Google Sheets, then fixing each error where it started.</li>
-                    <li>Set up a Jira board with tasks, owners and due dates to centralize task tracking for the management team.</li>
-                </ul>
-            </div>
+            <p class="exp-story">I keep a youth nonprofit's programs running on schedule. I track about 20 open tasks across 5+ programs, each with an owner and a due date, and brief our Executive Director every week. I also wrote the submission procedures programs use to send in their data, which cut corrections down to one or two per cycle. Before any report goes to senior staff, I check every figure against the source records.</p>
+            <div class="highlights"><span class="hl">3-4 reports a month, all but 2 delivered early or on time</span><span class="hl">5+ errors caught per report</span><span class="hl">Jira board set up for team task tracking</span></div>
         </div>
 
         <div class="modal-card">
             <div class="experience-header">
                 <div>
-                    <div class="experience-company">Boston University Information Services &amp; Technology</div>
-                    <div class="experience-title">Student Assistant · Part-time</div>
-                </div>
-                <div class="experience-date">Jul 2025 – Jan 2026 &nbsp;|&nbsp; Boston, MA (On-site)</div>
-            </div>
-            <div class="experience-description">
-                <ul>
-                    <li>Eliminated inventory count errors and shortened weekly counts from 1-2 hours to 30 minutes by redesigning the Excel tracking workflow for 50+ items across 2 offices, standardizing item names and update timing.</li>
-                    <li>Trained 2 colleagues on the new system with step-by-step documentation, while reviewing stock and placing 2-3 vendor orders a month with W.B. Mason; used SAP for time entry and HR requests.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="modal-card">
-            <div class="experience-header">
-                <div>
-                    <div class="experience-company">The Youth Complex</div>
+                    <div class="experience-company">The Youth Complex, New Hampshire</div>
                     <div class="experience-title">Business &amp; Operations Analytics Intern</div>
                 </div>
-                <div class="experience-date">Oct 2025 – Dec 2025 &nbsp;|&nbsp; Manchester, NH (Hybrid)</div>
+                <div class="experience-date">Oct 2025 – Dec 2025</div>
             </div>
-            <div class="experience-description">
-                <ul>
-                    <li>Cut reporting time 40% by gathering requirements from staff and directors, replacing 15+ spreadsheets and intake forms with standardized Google Forms, and building a Looker Studio dashboard leadership now uses for major donor asks.</li>
-                    <li>Traced recurring data issues to their source with SQL and Python scripts on Google Sheets exports, then added data-entry validation so the same errors stopped coming back.</li>
-                </ul>
-            </div>
+            <p class="exp-story">The organization was tracking its work across more than 15 separate spreadsheets and intake forms. I talked with staff and directors about what they actually needed to see, replaced the spreadsheets with standardized Google Forms, and built a Looker Studio dashboard that leadership now uses when they ask donors for major gifts. I also wrote SQL and Python scripts to trace recurring data problems back to where they started.</p>
+            <div class="highlights"><span class="hl">Reporting time cut by 40%</span><span class="hl">15+ spreadsheets replaced</span><span class="hl">Data-entry checks added so errors stopped repeating</span></div>
         </div>
 
         <div class="modal-card">
             <div class="experience-header">
                 <div>
-                    <div class="experience-company">Pimpri Chinchwad Media Communications Pvt. Ltd.</div>
-                    <div class="experience-title">Data Operations Analyst · Full-time</div>
+                    <div class="experience-company">Boston University</div>
+                    <div class="experience-title">Student Assistant, IS&amp;T</div>
                 </div>
-                <div class="experience-date">Jun 2022 – Jul 2024 &nbsp;|&nbsp; Pune, India (Hybrid)</div>
+                <div class="experience-date">Jul 2025 – Jan 2026</div>
             </div>
-            <div class="experience-description">
-                <ul>
-                    <li>Improved record accuracy 25% by standardizing data entry across departments and training front-desk staff on ERP procedures.</li>
-                    <li>Sustained 99% data integrity through recurring validation checks on customer and sales records.</li>
-                    <li>Replaced handwritten logs with Excel templates and dashboards tracking Wi-Fi plan and channel sales and client assignments, so staff stopped logging sales on paper and hunting for them later.</li>
-                </ul>
-                <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:15px;font-style:italic;">Took a brief academic leave to begin graduate studies at Boston University; resumed role to support family circumstances before continuing the program.</p>
+            <p class="exp-story">Our weekly inventory counts across two offices were taking 1-2 hours and kept coming out wrong. I traced the problem to inconsistent item names and late updates, redesigned the Excel tracking process, and wrote step-by-step documentation so two colleagues could take it over. I also placed regular vendor orders and used SAP for time entry and HR requests.</p>
+            <div class="highlights"><span class="hl">Inventory count errors eliminated</span><span class="hl">Weekly counts down from 1-2 hours to 30 minutes</span><span class="hl">50+ items across 2 offices</span></div>
+        </div>
+
+        <div class="modal-card">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-company">Pimpri Chinchwad Media Communications, India</div>
+                    <div class="experience-title">Data Operations Analyst</div>
+                </div>
+                <div class="experience-date">Jun 2022 – Jul 2024</div>
             </div>
+            <p class="exp-story">At a media and communications company, I standardized how data was entered across departments and trained front-desk staff on our ERP procedures. I ran regular validation checks on customer and sales records and replaced handwritten logs with Excel templates and dashboards for tracking sales and client assignments.</p>
+            <div class="highlights"><span class="hl">Record accuracy up 25%</span><span class="hl">99% data integrity</span><span class="hl">Paper logs replaced with Excel dashboards</span></div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:18px;font-style:italic;">Took a brief academic leave to begin graduate studies at Boston University; resumed role to support family circumstances before continuing the program.</p>
         </div>
 
         <div class="modal-card">
@@ -790,54 +774,54 @@
 
         // Case 01: the $777K puzzle (illustrative rows)
         const pzRows = [
-            ['SMB', 12400, 9100, 3300],
-            ['Enterprise', 48000, 61500, null],
-            ['Government', 22000, 15800, 6200],
-            ['Enterprise', 37500, 52900, null],
-            ['Midmarket', 18300, 12100, 6200],
-            ['SMB', 9800, 7300, 2500],
-            ['Enterprise', 55200, 74400, null],
-            ['Channel', 31000, 8000, 23000]
+            ['Product A', 1200, 25, 18],
+            ['Product B', 800, 40, 43],
+            ['Product C', 1500, 12, 7],
+            ['Product D', 600, 90, 71],
+            ['Product E', 2000, 15, 15.75],
+            ['Product F', 950, 30, 22],
+            ['Product G', 400, 120, 95],
+            ['Product H', 1100, 20, 14]
         ];
-        const money = n => '$' + Math.abs(n).toLocaleString('en-US');
+        const money = n => '$' + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
         const pzBody = document.getElementById('pzBody');
         const pzLoss = document.getElementById('pzLoss');
         const pzLeft = document.getElementById('pzLeft');
         const pzMsg = document.getElementById('pzMsg');
-        let loss = 0, left = 3, misses = 0;
+        let loss = 0, left = 2, misses = 0;
 
         function pzReveal(tr, r) {
             if (tr.dataset.done) return;
             tr.dataset.done = '1';
-            if (r[3] === null) {
-                const d = r[2] - r[1];
-                loss += d; left -= 1;
+            const margin = (r[2] - r[3]) * r[1];
+            if (margin < 0) {
+                loss += -margin; left -= 1;
                 tr.className = 'found';
-                tr.lastElementChild.textContent = '-' + money(d);
+                tr.lastElementChild.textContent = money(r[3]) + ' (-' + money(-margin) + ')';
                 pzLoss.textContent = '-' + money(loss);
                 pzLoss.className = 'mini-val bad';
                 pzLeft.textContent = left;
                 pzMsg.textContent = left
-                    ? 'Found one. Cost beat revenue, but profit was stored as NULL, so the report treated it as nothing.'
-                    : 'All three found: every NULL was an Enterprise loss. Across the full 700 transactions, the same pattern added up to $777K.';
+                    ? 'Found one. Every unit sold costs more to make than it brings in, so selling more makes it worse.'
+                    : 'Both found. The total still looked profitable, which is exactly how losses like this hide. In the real audit, two products sold below cost added up to $777K.';
             } else {
                 misses += 1;
                 tr.className = 'clean';
                 if (left === 0) return;
-                pzMsg.textContent = misses >= 2 && left === 3
-                    ? 'That one checks out too. Try "Give me a hint."'
-                    : 'That one checks out. Revenue minus cost matches the profit.';
+                pzMsg.textContent = misses >= 2 && left === 2
+                    ? 'That one is fine too. Try "Give me a hint."'
+                    : 'That one is fine. Price is above unit cost.';
             }
         }
         function pzDraw() {
             pzBody.innerHTML = '';
-            loss = 0; left = 3; misses = 0;
+            loss = 0; left = 2; misses = 0;
             pzLoss.textContent = '$0'; pzLoss.className = 'mini-val';
-            pzLeft.textContent = '3'; pzMsg.textContent = '';
+            pzLeft.textContent = '2'; pzMsg.textContent = '';
             pzRows.forEach(r => {
                 const tr = document.createElement('tr');
                 tr.tabIndex = 0;
-                tr.innerHTML = `<td>${r[0]}</td><td>${money(r[1])}</td><td>${money(r[2])}</td><td>${r[3] === null ? '<span class="null">NULL</span>' : money(r[3])}</td>`;
+                tr.innerHTML = `<td>${r[0]}</td><td>${r[1].toLocaleString('en-US')}</td><td>${money(r[2])}</td><td>${money(r[3])}</td>`;
                 tr.addEventListener('click', () => pzReveal(tr, r));
                 tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pzReveal(tr, r); } });
                 pzBody.appendChild(tr);
@@ -845,7 +829,7 @@
         }
         document.getElementById('pzReset').addEventListener('click', pzDraw);
         document.getElementById('pzHint').addEventListener('click', () => {
-            pzMsg.textContent = 'Compare cost to revenue on every row. Then look at what the profit column says when cost is bigger.';
+            pzMsg.textContent = 'Compare the price to the unit cost on each row. One of them is off by less than a dollar.';
         });
         pzDraw();
 
